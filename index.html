@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Ji Chaap - Official App Download</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: #fff8f1;
+      color: #2b2118;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    header {
+      margin: 20px 0;
+    }
+    h1 {
+      color: #d94e1f;
+      font-size: 2rem;
+    }
+    .tagline {
+      color: #6b5b4d;
+      margin-top: 6px;
+    }
+    .download-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      margin: 20px 0;
+    }
+    #countdown {
+      font-weight: bold;
+      font-size: 1.4rem;
+      color: #d94e1f;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #eee;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #d94e1f;
+      transition: width 1s linear;
+    }
+    .btn {
+      display: inline-block;
+      background: #d94e1f;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+    .small-note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 10px;
+    }
+    .install-guide {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: left;
+      margin-top: 16px;
+    }
+    .install-guide h3 {
+      margin-bottom: 10px;
+      color: #d94e1f;
+    }
+    .install-guide ol {
+      padding-left: 20px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .ad-box {
+      margin: 12px 0;
+      min-height: 50px;
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Adsterra Banner Slot -->
+    <div class="ad-box" id="ad-top">
+      <!-- Yahan Adsterra Banner Ad Code Paste Karein -->
+    </div>
+    <header>
+      <h1>Shri Ji Chaap</h1>
+      <p class="tagline">Swad aur Suvidha ab seedhe aapke phone mein!</p>
+    </header>
+    <section class="download-card">
+      <h2>App Download Ho Raha Hai...</h2>
+      <p id="timer-text">Kripya <span id="countdown">15</span> second intezaar karein</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <!-- Backup Manual Download Button -->
+      <a id="manual-btn" href= https://github.com/gurmelbhattistudio-dotcom/shri-ji-chaap/releases/download/v1.0/app-release.apk class="btn hidden" download>
+        Download Shri Ji Chaap (APK)
+      </a>
+      <p class="small-note" id="fallback-note" style="display:none;">
+        Agar download apne aap shuru na ho, to upar diye button par click karein.
+      </p>
+    </section>
+    <!-- Bottom Adsterra Banner Slot -->
+    <div class="ad-box" id="ad-bottom">
+      <!-- Yahan Doosra Adsterra Ad Code Paste Karein -->
+    </div>
+    <section class="install-guide">
+      <h3>Install Kaise Karein?</h3>
+      <ol>
+        <li>Download poora hone par notification ya Downloads folder mein APK file par tap karein.</li>
+        <li>Agar <strong>"Install unknown apps"</strong> ka popup aaye, to Settings mein jaakar permission <strong>Allow</strong> karein.</li>
+        <li><strong>Install</strong> par click karein aur app ka anand lein.</li>
+      </ol>
+    </section>
+    <footer>
+      <p>© 2026 Shri Ji Chaap. All Rights Reserved.</p>
+    </footer>
+  </div>
+  <script>
+    // Jab APK ka link mil jaye to neeche YOUR_APK_DIRECT_LINK_HERE ki jagah paste karein
+    const apkUrl = "https://github.com/gurmelbhattistudio-dotcom/shri-ji-chaap/releases/download/v1.0/app-release.apk";
+    let timeLeft = 15;
+    const totalTime = 15;
+    const countdownEl = document.getElementById("countdown");
+    const progressFill = document.getElementById("progress-fill");
+    const manualBtn = document.getElementById("manual-btn");
+    const timerText = document.getElementById("timer-text");
+    const fallbackNote = document.getElementById("fallback-note");
+    if (manualBtn) {
+      manualBtn.href = apkUrl;
+    }
+    const timer = setInterval(() => {
+      timeLeft--;
+      if (countdownEl) {
+        countdownEl.textContent = timeLeft;
+      }
+      const progressPercent = ((totalTime - timeLeft) / totalTime) * 100;
+      if (progressFill) {
+        progressFill.style.width = progressPercent + "%";
+      }
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        if (timerText) {
+          timerText.textContent = "Aapka download taiyaar hai!";
+        }
+        if (manualBtn) {
+          manualBtn.classList.remove("hidden");
+        }
+        if (fallbackNote) {
+          fallbackNote.style.display = "block";
+        }
+        if (apkUrl && apkUrl !== "YOUR_APK_DIRECT_LINK_HERE") {
+          window.location.href = apkUrl;
+        }
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
